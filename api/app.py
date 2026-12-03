@@ -7,6 +7,7 @@ import glob
 import json
 import os
 import shutil
+import tempfile
 import threading
 from typing import Optional
 
@@ -18,7 +19,8 @@ from agent.llm import LLMClient
 from agent.session import Session
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = os.environ.get("FOREMAN_HOME", os.path.join(ROOT, "runtime"))
+DEFAULT_HOME = os.path.join(tempfile.gettempdir(), "foreman-runtime") if os.environ.get("VERCEL") else os.path.join(ROOT, "runtime")
+HOME = os.environ.get("FOREMAN_HOME", DEFAULT_HOME)
 LOCK = threading.RLock()
 STATE = {"session": None}
 app = FastAPI(title="Foreman - Amber Computer for construction", version="1.0")

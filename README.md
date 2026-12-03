@@ -24,6 +24,12 @@ python -m api.app                                        # open http://127.0.0.1
 
 Docker: `cp .env.example .env && docker compose up --build` then open http://localhost:8000.
 
+### Deploying to Vercel
+Import the repository into Vercel; it detects the root `index.py` FastAPI entrypoint and installs `requirements.txt`.
+Set `OPENROUTER_API_KEY` in the Vercel project environment variables to enable live planning (optional).
+Vercel's local `/tmp` storage is temporary and instance-specific, so this deployment is for demos; use persistent external
+storage before relying on jobs or state surviving restarts or serving multiple instances.
+
 ### A 5-minute tour of the UI
 1. Choose **1.1 Chase late submittals** and press **Load example**, then **Start job**.
 2. The **phase rail** shows Understand, Plan, **Approve**. The right panel lists four emails waiting under **Needs a person**.
